@@ -176,7 +176,7 @@ async function showProfile(token) {
     userSummary.textContent = `${user.login} · ID: ${user.id}`;
     xpSummary.textContent = totalXP.toLocaleString();
     auditSummary.textContent =
-  `Ratio: ${user.auditRatio.toFixed(2)} · Given: ${user.totalUp.toLocaleString()} · Received: ${user.totalDown.toLocaleString()}`;
+  `Ratio: ${user.auditRatio.toFixed(1)} · Given: ${user.totalUp.toLocaleString()} · Received: ${user.totalDown.toLocaleString()}`;
     profileStatus.textContent = "";
   } catch (error) {
     if (currentRevision !== revision) return;

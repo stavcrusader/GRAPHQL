@@ -18,30 +18,17 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Keep the server running and open <http://localhost:8000> in your browser. Sign in with your Zone01 account. The Audits section displays the ratio rounded to one decimal place. Stop the server with Ctrl+C when you are done.
 
-## Files
-
-- `index.html`: login and profile screen structure.
-- `src/styles.css`: shared styles and responsive layout.
-- `src/main.js`: application entry point.
-- `src/config.js`: public signin and GraphQL endpoint addresses.
-- `src/api.js`: signin and GraphQL requests with error handling.
-- `src/session.js`: session storage and JWT expiry reading.
-
-## Verify authentication
-
-Run the mocked API and session checks with Node.js 22 or later:
-
-```sh
-node --test tests/auth.test.mjs
-```
-
-In the browser, verify username login, email login, incorrect credentials, refresh, logout, and an offline profile request. These automated checks do not verify the live school service or browser CORS behavior. Use your own credentials in the local app, not in source code or chat.
-
 ## Verify GraphQL data in GraphiQL
 
-Open [Zone01 GraphiQL](https://platform.zone01.gr/graphiql/) while signed in to the school platform. Use the query editor for GraphQL, and the **Query Variables** panel for the JSON variables. Queries run with the signed-in account's authorization, so they return that account's permitted data.
+### 1. Open the school's GraphiQL
 
-First, run a normal query to find the numeric ID for the signed-in user:
+1. Sign in to the Zone01 school platform in your browser.
+2. Keep that tab open. In a new tab in the same browser, paste `https://platform.zone01.gr/graphiql/` into the address bar and press **Enter**, or click the link. [Open Zone01 GraphiQL](https://platform.zone01.gr/graphiql/)
+3. Use the editor on the left for queries. The results appear in the panel on the right after you click **▶ Run**.
+
+### 2. Find and confirm your user ID
+
+Replace any text in the left-hand editor with the query below, then click **▶ Run**.
 
 ```graphql
 query MyProfile {
@@ -55,16 +42,11 @@ query MyProfile {
 }
 ```
 
-Then use that `id` as `userId` in the Query Variables panel (replace `123` below). The app uses event `200` for the Athens Module:
+In the results on the right, find your username under `login`. Copy the number next to `id`. You can confirm it against the number next to **ID** on your profile in the local app.
 
-```json
-{
-  "userId": 123,
-  "eventId": 200
-}
-```
+### 3. Check your Athens Module XP
 
-Run this argument-based, nested query to inspect the XP total and its source transactions:
+Replace the profile query in the left-hand editor with this XP query.
 
 ```graphql
 query CheckXP($userId: Int!, $eventId: Int!) {
@@ -89,13 +71,45 @@ query CheckXP($userId: Int!, $eventId: Int!) {
 }
 ```
 
-Compare `aggregate.sum.amount` with **Total XP** and the final value on **XP over time**. The nested `object` fields show the name and type used to group chart data. To inspect only project XP, add this condition inside `where` and keep the other filters:
+Open **Query Variables** below the left-hand editor. Paste the JSON below and replace `123` with the ID you copied. Keep `200` as the event ID for the Athens Module.
+
+```json
+{
+  "userId": 123,
+  "eventId": 200
+}
+```
+
+Click **▶ Run** again. In the results on the right, `aggregate.count` is the number of XP transactions, `aggregate.sum.amount` is the total XP, and `nodes` lists the individual transactions. Compare the sum with **Total XP** and the final value on **XP over time** in the local app. The school’s XP Board shows the total in kB, so divide the raw XP by 1,000 to compare it with the displayed value.
+
+### Optional check for XP by project
+
+The nested `object` fields show the name and type used to group chart data. To inspect only project XP, add this condition inside `where` and keep the other filters:
 
 ```graphql
 object: { type: { _eq: "project" } }
 ```
 
 The **XP by project** chart groups those project transactions by `object.name`, sums their `amount`, and displays the eight largest totals. When checking a bar against GraphiQL, add the amounts for rows with the same project name. If GraphiQL reports a validation error, confirm the numeric ID and that the variable type is `Int!`.
+
+## Files
+
+- `index.html`: login and profile screen structure.
+- `src/styles.css`: shared styles and responsive layout.
+- `src/main.js`: application entry point.
+- `src/config.js`: public signin and GraphQL endpoint addresses.
+- `src/api.js`: signin and GraphQL requests with error handling.
+- `src/session.js`: session storage and JWT expiry reading.
+
+## Verify authentication
+
+Run the mocked API and session checks with Node.js 22 or later:
+
+```sh
+node --test tests/auth.test.mjs
+```
+
+In the browser, verify username login, email login, incorrect credentials, refresh, logout, and an offline profile request. These automated checks do not verify the live school service or browser CORS behavior. Use your own credentials in the local app, not in source code or chat.
 
 ## Project checklist
 

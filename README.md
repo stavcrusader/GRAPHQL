@@ -4,7 +4,7 @@ A learning project that will display an authenticated student's school data usin
 
 ## Current state
 
-The app uses plain HTML, CSS, and JavaScript modules with no package dependencies or build step. Login accepts a username or email and password, requests a JWT using Basic authentication, then fetches the student's profile and XP data using Bearer-authenticated GraphQL queries. The profile displays user information, total XP, audit information, and two SVG charts: cumulative XP over time and XP by project.
+The app uses plain HTML, CSS, and JavaScript modules with no package dependencies or build step. Login accepts a username or email and password, requests a JWT using Basic authentication, then fetches the student's profile and XP data using Bearer-authenticated GraphQL queries. The profile displays user information, total XP, audit information, and two SVG charts: cumulative XP over time and XP by the project.
 
 The JWT is kept in browser session storage so refreshes preserve login in that tab. If storage is unavailable, the app uses memory until refresh. Passwords are never stored. Logout clears the session and profile. Expired or rejected tokens return the user to login; other profile request failures offer a retry. JWT decoding only reads expiry; the school API validates authorization.
 

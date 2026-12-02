@@ -1,0 +1,8 @@
+{
+  "name": "zone01-graphql-profile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/auth.test.mjs"
+  }
+}

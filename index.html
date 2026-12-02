@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Your Zone01 school profile and learning statistics." />
+    <title>Zone01 · My profile</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./">Zone01 <span>My profile</span></a>
+    </header>
+
+    <main id="main-content">
+      <section id="login-view" class="card login-card" aria-labelledby="login-title">
+        <p class="eyebrow">Your learning journey</p>
+        <h1 id="login-title">Welcome back.</h1>
+        <p class="muted">Your school profile, progress, and achievements in one place.</p>
+
+        <form id="login-form" aria-describedby="login-status">
+          <label for="identifier">Username or email</label>
+          <input id="identifier" name="identifier" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required />
+
+          <button type="submit" disabled>Sign in</button>
+          <p id="login-status" class="status" role="status">Use your Zone01 credentials to sign in.</p>
+        </form>
+        <noscript><p>JavaScript is required to use this application.</p></noscript>
+      </section>
+
+      <section id="profile-view" aria-labelledby="profile-title" hidden>
+        <div class="profile-header">
+          <div>
+            <p class="eyebrow">Your learning journey</p>
+            <h1 id="profile-title" tabindex="-1">My profile</h1>
+          </div>
+          <button id="logout-button" type="button">Log out</button>
+        </div>
+        <p id="profile-status" class="status" role="status"></p>
+        <button id="retry-profile" type="button" hidden>Try loading profile again</button>
+        <div class="summary-grid">
+          <article class="card"><h2>User information</h2><p id="user-summary">Not loaded</p></article>
+          <article class="card"><h2>Total XP</h2><p id="xp-summary">Not loaded</p></article>
+          <article class="card"><h2>Audits</h2><p id="audit-summary">Not loaded</p></article>
+        </div>
+        <div class="chart-grid">
+          <section class="card" aria-labelledby="progress-title">
+            <h2 id="progress-title">XP over time</h2>
+            <div id="xp-progress-chart" class="chart-placeholder"><p>Your progress chart will appear here.</p></div>
+          </section>
+          <section class="card" aria-labelledby="projects-title">
+            <h2 id="projects-title">XP by project</h2>
+            <div id="xp-project-chart" class="chart-placeholder"><p>Your project chart will appear here.</p></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

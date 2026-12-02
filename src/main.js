@@ -175,8 +175,13 @@ async function showProfile(token) {
     renderProjectChart(projectXP);
     userSummary.textContent = `${user.login} · ID: ${user.id}`;
     xpSummary.textContent = totalXP.toLocaleString();
+    const auditRatio = user.auditRatio.toLocaleString("en-US", {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+      useGrouping: false,
+    });
     auditSummary.textContent =
-  `Ratio: ${user.auditRatio.toFixed(1)} · Given: ${user.totalUp.toLocaleString()} · Received: ${user.totalDown.toLocaleString()}`;
+      `Ratio: ${auditRatio} · Given: ${user.totalUp.toLocaleString()} · Received: ${user.totalDown.toLocaleString()}`;
     profileStatus.textContent = "";
   } catch (error) {
     if (currentRevision !== revision) return;

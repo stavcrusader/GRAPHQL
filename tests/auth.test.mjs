@@ -25,13 +25,14 @@ test("invalid credentials produce a helpful authentication error", async () => {
 });
 
 test("profile requests use Bearer authentication and return the user", async () => {
+  const user = { id: 42, login: "student", auditRatio: 1.61, totalUp: 1680871, totalDown: 1041895 };
   globalThis.fetch = async (url, options) => {
     assert.equal(url, "https://platform.zone01.gr/api/graphql-engine/v1/graphql");
     assert.equal(options.headers.Authorization, `Bearer ${token}`);
-    assert.match(JSON.parse(options.body).query, /user \{ id login \}/);
-    return Response.json({ data: { user: [{ id: 42, login: "student" }] } });
+    assert.match(JSON.parse(options.body).query, /\buser\s*\{\s*id\s+login\s+auditRatio\s+totalUp\s+totalDown\s*\}/);
+    return Response.json({ data: { user: [user] } });
   };
-  assert.deepEqual(await fetchUser(token), { id: 42, login: "student" });
+  assert.deepEqual(await fetchUser(token), user);
 });
 
 test("HTTP and GraphQL authentication failures invalidate the session", async () => {

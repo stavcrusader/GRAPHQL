@@ -16,10 +16,7 @@ From the project directory, with Python 3 installed:
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open <http://localhost:8000>. Stop the server with Ctrl+C. Use a local HTTP server rather than opening `index.html` directly because the application uses JavaScript modules.
-
-## Run on broswer
-Run from a broswer https://redmarxman.github.io/GraphQL/
+Keep the server running and open <http://localhost:8000> in your browser. Sign in with your Zone01 account. The Audits section displays the ratio rounded to one decimal place. Stop the server with Ctrl+C when you are done.
 
 ## Files
 

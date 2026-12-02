@@ -55,22 +55,24 @@ query MyProfile {
 }
 ```
 
-Then use that `id` as `userId` in the Query Variables panel (replace `123` below):
+Then use that `id` as `userId` in the Query Variables panel (replace `123` below). The app uses event `200` for the Athens Module:
 
 ```json
 {
-  "userId": 123
+  "userId": 123,
+  "eventId": 200
 }
 ```
 
 Run this argument-based, nested query to inspect the XP total and its source transactions:
 
 ```graphql
-query CheckXP($userId: Int!) {
+query CheckXP($userId: Int!, $eventId: Int!) {
   transaction_aggregate(
-    where: { userId: { _eq: $userId }, type: { _eq: "xp" } }
+    where: { userId: { _eq: $userId }, type: { _eq: "xp" }, eventId: { _eq: $eventId } }
   ) {
     aggregate {
+      count
       sum {
         amount
       }

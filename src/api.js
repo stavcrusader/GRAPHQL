@@ -1,4 +1,4 @@
-import { API_ENDPOINTS } from "./config.js";
+import { API_ENDPOINTS, MODULE_EVENT_ID } from "./config.js";
 
 export class AuthenticationError extends Error {}
 
@@ -66,9 +66,9 @@ export async function fetchUser(token) {
 export async function fetchTotalXP(token, userId) {
   const data = await graphql(
     token,
-    `query TotalXP($userId: Int!) {
+    `query TotalXP($userId: Int!, $eventId: Int!) {
       transaction_aggregate(
-        where: { userId: { _eq: $userId }, type: { _eq: "xp" } }
+        where: { userId: { _eq: $userId }, type: { _eq: "xp" }, eventId: { _eq: $eventId } }
       ) {
         aggregate {
           sum {
@@ -77,7 +77,7 @@ export async function fetchTotalXP(token, userId) {
         }
       }
     }`,
-    { userId },
+    { userId, eventId: MODULE_EVENT_ID },
   );
 
   return data.transaction_aggregate?.aggregate?.sum?.amount ?? 0;
@@ -86,9 +86,9 @@ export async function fetchTotalXP(token, userId) {
 export async function fetchXPTransactions(token, userId) {
   const data = await graphql(
     token,
-    `query XPTransactions($userId: Int!) {
+    `query XPTransactions($userId: Int!, $eventId: Int!) {
       transaction(
-        where: { userId: { _eq: $userId }, type: { _eq: "xp" } }
+        where: { userId: { _eq: $userId }, type: { _eq: "xp" }, eventId: { _eq: $eventId } }
         order_by: { createdAt: asc }
       ) {
         amount
@@ -99,7 +99,7 @@ export async function fetchXPTransactions(token, userId) {
         }
       }
     }`,
-    { userId },
+    { userId, eventId: MODULE_EVENT_ID },
   );
 
   return data.transaction;
